@@ -1,0 +1,36 @@
+{
+  "compaction": {
+    "enabled": true,
+    "keepRecentTokens": 4000,
+    "reserveTokens": 64644
+  },
+  "defaultModel": "beam:cloud",
+  "defaultProvider": "ollama",
+  "defaultThinkingLevel": "off",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+  },
+  "hideThinkingBlock": false,
+  "httpIdleTimeoutMs": 0,
+  "lastChangelogVersion": "1.8.0",
+  "packages": [
+    "npm:@ollama/pi-web-search",
+    "git:github.com/huggingface/pi-llama",
+    "npm:pi-llama-server",
+    "npm:pi-subagents",
+    "npm:pi-openrouter-native"
+  ],
+  "retry": {
+    "provider": {
+      "timeoutMs": 3600000
+    }
+  },
+  "subagents": {
+    "agentOverrides": {
+      "researcher": {
+        "model": "ollama/mimo-v2.6-flash:cloud"
+      }
+    }
+  },
+  "theme": "dark"
+}

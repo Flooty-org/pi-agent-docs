@@ -1,0 +1,293 @@
+[flooty-minicpm5-2b-q8_0-draft-32k]
+draft = "draft.gguf"
+mmproj = ""
+name = "minicpm5-2b-q8_0-draft-32k"
+family = "unknown"
+repo = ""
+system = ""
+capabilities = []
+revision = ""
+quant = "Q8_0"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "66eeb243ebd927be317285eaa3b8d35e20bdd034"
+
+    [[flooty-minicpm5-2b-q8_0-draft-32k.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 2679710688
+    sha256 = ""
+
+    [flooty-minicpm5-2b-q8_0-draft-32k.defaults]
+    jinja = "on"
+    lzm = "off"
+    ctv = "q8_0"
+    temp = "1.0"
+    np = "1"
+    top_p = "0.95"
+    threads = "8"
+    ctk = "q8_0"
+    reasoning_effort = "off"
+    ctx = "32768"
+    batch = "4096"
+    fa = "on"
+    ngl = "999"
+    top_k = "20"
+    ubatch = "1024"
+    fit = "off"
+    min_p = "0"
+
+[flooty-minicpm5-2b-q8_0-128k]
+draft = ""
+name = "minicpm5-2b-q8_0-128k"
+mmproj = ""
+repo = ""
+family = "unknown"
+system = ""
+capabilities = []
+revision = ""
+quant = "Q8_0"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "47a44b8c9ebdde0bbf48fc1749fb37fd1bf625b9"
+
+    [[flooty-minicpm5-2b-q8_0-128k.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 2679710688
+    sha256 = ""
+
+    [flooty-minicpm5-2b-q8_0-128k.defaults]
+    jinja = "on"
+    lzm = "off"
+    ctv = "q8_0"
+    temp = "1.0"
+    np = "1"
+    top_p = "0.95"
+    threads = "8"
+    ctk = "q8_0"
+    reasoning_effort = "off"
+    ctx = "131072"
+    batch = "4096"
+    fa = "on"
+    ngl = "999"
+    top_k = "20"
+    ubatch = "1024"
+    fit = "off"
+    min_p = "0"
+
+[flooty-minicpm5-15b-a2b-q8_0-128k]
+draft = ""
+mmproj = ""
+name = "minicpm5-15b-a2b-q8_0-128k"
+family = "unknown"
+repo = ""
+system = ""
+capabilities = []
+revision = ""
+quant = "Q8_0"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "67cda6f8828259f8891089d766b6273119afe709"
+
+    [[flooty-minicpm5-15b-a2b-q8_0-128k.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 15971711008
+    sha256 = ""
+
+    [flooty-minicpm5-15b-a2b-q8_0-128k.defaults]
+    ctv = "q8_0"
+    jinja = "on"
+    temp = "1.0"
+    np = "1"
+    top_p = "0.95"
+    reasoning_effort = "off"
+    batch = "4096"
+    fa = "on"
+    top_k = "20"
+    ubatch = "1024"
+    min_p = "0"
+    lzm = "off"
+    ctk = "q8_0"
+    ctx = "131072"
+    threads = "8"
+    ngl = "999"
+    fit = "off"
+
+["qwen2.5:0.5b"]
+git-tree-sha1 = "aaee26aaa06a2e5e67f68b629dbe40d4d77f9e6a"
+
+[flooty-minicpm5-2b-q8_0-32k]
+draft = ""
+mmproj = ""
+name = "minicpm5-2b-q8_0-32k"
+family = "unknown"
+repo = ""
+system = ""
+capabilities = []
+revision = ""
+quant = "Q8_0"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "47a44b8c9ebdde0bbf48fc1749fb37fd1bf625b9"
+
+    [[flooty-minicpm5-2b-q8_0-32k.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 2679710688
+    sha256 = ""
+
+    [flooty-minicpm5-2b-q8_0-32k.defaults]
+    jinja = "on"
+    lzm = "off"
+    ctv = "q8_0"
+    temp = "1.0"
+    np = "1"
+    top_p = "0.95"
+    threads = "8"
+    ctk = "q8_0"
+    reasoning_effort = "off"
+    ctx = "32768"
+    batch = "4096"
+    fa = "on"
+    ngl = "999"
+    top_k = "20"
+    ubatch = "1024"
+    fit = "off"
+    min_p = "0"
+
+[flooty-minicpm5-15b-a2b-q8_0-32k]
+draft = ""
+mmproj = ""
+name = "minicpm5-15b-a2b-q8_0-32k"
+family = "unknown"
+repo = ""
+system = ""
+capabilities = []
+revision = ""
+quant = "Q8_0"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "67cda6f8828259f8891089d766b6273119afe709"
+
+    [[flooty-minicpm5-15b-a2b-q8_0-32k.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 15971711008
+    sha256 = ""
+
+    [flooty-minicpm5-15b-a2b-q8_0-32k.defaults]
+    ctv = "q8_0"
+    jinja = "on"
+    temp = "1.0"
+    np = "1"
+    top_p = "0.95"
+    reasoning_effort = "off"
+    batch = "4096"
+    fa = "on"
+    top_k = "20"
+    ubatch = "1024"
+    min_p = "0"
+    lzm = "off"
+    ctk = "q8_0"
+    ctx = "32768"
+    threads = "8"
+    ngl = "999"
+    fit = "off"
+
+[flooty-minicpm5-15b-a2b-q8_0-draft-32k]
+draft = "draft.gguf"
+mmproj = ""
+name = "minicpm5-15b-a2b-q8_0-draft-32k"
+family = "unknown"
+repo = ""
+system = ""
+capabilities = []
+revision = ""
+quant = "Q8_0"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "6a6153d45cd41d47c5de18e694d0c997abe57b55"
+
+    [[flooty-minicpm5-15b-a2b-q8_0-draft-32k.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 15971711008
+    sha256 = ""
+
+    [flooty-minicpm5-15b-a2b-q8_0-draft-32k.defaults]
+    ctv = "q8_0"
+    jinja = "on"
+    temp = "1.0"
+    np = "1"
+    top_p = "0.95"
+    reasoning_effort = "off"
+    batch = "4096"
+    fa = "on"
+    top_k = "20"
+    ubatch = "1024"
+    min_p = "0"
+    lzm = "off"
+    ctk = "q8_0"
+    ctx = "32768"
+    threads = "8"
+    ngl = "999"
+    fit = "off"
+
+[flooty-d1-3b]
+draft = ""
+mmproj = "mmproj.gguf"
+name = "d1-3b"
+family = "unknown"
+repo = ""
+system = ""
+capabilities = []
+revision = ""
+quant = "GGUF"
+main = "model.gguf"
+license = ""
+template = ""
+parameters = ""
+git-tree-sha1 = "c72462069a51d84425afa45f41dc161e0f703cff"
+
+    [[flooty-d1-3b.files]]
+    repo = ""
+    name = "model.gguf"
+    url = ""
+    repo_file = ""
+    role = "main"
+    size = 2874781280
+    sha256 = "2f0942d5a5f64cf69c3356d2be439b71644b1f0eb3a580912a5a0179eeaba77d"
+
+    [flooty-d1-3b.defaults]
