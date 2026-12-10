@@ -119,7 +119,7 @@ Flooty packages are registered in a LocalRegistry called `FlootyRegistry`:
 
 ```
 ~/.julia/registries/FlootyRegistry            # working clone
-file:///home/arhik/git/FlootyRegistry.git     # local bare upstream
+file://$HOME/git/FlootyRegistry.git     # local bare upstream
 ```
 
 All Flooty packages are hosted under the GitHub organization `Flooty-org`:

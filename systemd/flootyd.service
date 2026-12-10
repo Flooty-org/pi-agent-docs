@@ -7,16 +7,16 @@ StartLimitBurst=3
 
 [Service]
 Type=simple
-WorkingDirectory=/home/arhik/.julia/dev/FlootyDaemon
+WorkingDirectory=%h/.julia/dev/FlootyDaemon
 Environment=FLOOTY_MEMBERSHIP_SECRET=CHANGE_ME
 Environment=FLOOTY_MAX_GENERATION_SECONDS=120
 Environment=FLOOTY_IDLE_UNLOAD_SECONDS=1800
-ExecStartPre=/bin/mkdir -p /home/arhik/.flooty/log
+ExecStartPre=/bin/mkdir -p %h/.flooty/log
 # Clean precompile BEFORE starting, in a single process, so a restart can never
 # race another compile into a "skipped / stale" cache (which made the daemon run
 # old code — e.g. missing role announcement).
-ExecStartPre=/home/arhik/.julia/juliaup/julia-nightly/bin/julia --startup-file=no --project=/home/arhik/.julia/dev/FlootyDaemon -e "using FlootyCore"
-ExecStart=/home/arhik/.julia/dev/FlootyDaemon/bin/start_flootyd.sh
+ExecStartPre=%h/.julia/juliaup/julia-nightly/bin/julia --startup-file=no --project=%h/.julia/dev/FlootyDaemon -e "using FlootyCore"
+ExecStart=%h/.julia/dev/FlootyDaemon/bin/start_flootyd.sh
 Restart=on-failure
 RestartSec=10
 KillMode=control-group
@@ -24,8 +24,8 @@ TimeoutStartSec=900
 TimeoutStopSec=30
 MemoryMax=26G
 MemorySwapMax=4G
-StandardOutput=append:/home/arhik/.flooty/log/flootyd.log
-StandardError=append:/home/arhik/.flooty/log/flootyd.log
+StandardOutput=append:%h/.flooty/log/flootyd.log
+StandardError=append:%h/.flooty/log/flootyd.log
 
 [Install]
 WantedBy=default.target
