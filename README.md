@@ -135,3 +135,16 @@ Add the registry on another device with:
 using Pkg
 Pkg.Registry.add(Pkg.RegistrySpec(url="https://github.com/Flooty-org/FlootyRegistry.git"))
 ```
+
+## Output token limits
+
+Pi sends `max_tokens` from the provider catalog. The `flootyd.ts` hints set:
+
+- Qwen4 128k/256k/512k: `maxTokens = 16384`
+- MiniCPM 32k variants: `8192`
+- MiniCPM 128k variants: `16384`
+- Unknown models: `FLOOTYD_MAX_TOKENS` (default `8192`)
+
+The server advertises `meta.n_ctx`; the extension uses it for `contextWindow` but
+no longer overrides a known `maxTokens` with a small default. Override with
+`FLOOTYD_CONTEXT_HINTS='{"id":{"maxTokens":N}}'` or `FLOOTYD_MAX_TOKENS`.

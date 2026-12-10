@@ -1,6 +1,6 @@
 const DEFAULT_BASE_URL = "http://127.0.0.1:8081/v1";
 const DEFAULT_CONTEXT_WINDOW = 4096;
-const DEFAULT_MAX_TOKENS = 2048;
+const DEFAULT_MAX_TOKENS = 8192;
 const WAITING_MODEL_ID = "__flootyd_waiting__";
 
 type ContextHint = { contextWindow?: number; maxTokens?: number; reasoning?: boolean };
@@ -13,6 +13,12 @@ const CONTEXT_HINTS: Record<string, ContextHint> = {
   "qwen4-35b-a3b-gsq-rco-iq3s-512k": { contextWindow: 524288, maxTokens: 16384, reasoning: true },
   "qwen4-35b-a3b-smart": { contextWindow: 131072, maxTokens: 16384, reasoning: true },
   "lfm2.5-24b-a2b-qad": { contextWindow: 32768, maxTokens: 8192 },
+  "minicpm5-15b-a2b-q8_0-32k": { contextWindow: 32768, maxTokens: 8192 },
+  "minicpm5-15b-a2b-q8_0-draft-32k": { contextWindow: 32768, maxTokens: 8192 },
+  "minicpm5-15b-a2b-q8_0-128k": { contextWindow: 131072, maxTokens: 16384 },
+  "minicpm5-2b-q8_0-32k": { contextWindow: 32768, maxTokens: 8192 },
+  "minicpm5-2b-q8_0-draft-32k": { contextWindow: 32768, maxTokens: 8192 },
+  "minicpm5-2b-q8_0-128k": { contextWindow: 131072, maxTokens: 16384 },
 };
 
 function contextHint(id: string, serverHint: ContextHint = {}): ContextHint {
@@ -71,8 +77,16 @@ async function fetchModels(signal: AbortSignal): Promise<FlootydModel[]> {
         if (typeof entry !== "object" || entry === null) return [];
         const id = (entry as { id?: unknown }).id;
         const nCtx = (entry as { meta?: { n_ctx?: unknown } }).meta?.n_ctx;
+        const known = contextHint(id);
+        // The server owns the context window. For maxTokens, prefer any known
+        // hint (or env override); otherwise derive a generous cap from context.
         const serverHint: ContextHint = typeof nCtx === "number" && nCtx > 0
-            ? { contextWindow: nCtx, maxTokens: Math.min(2048, nCtx) }
+            ? {
+                contextWindow: nCtx,
+                ...(known.maxTokens === undefined
+                    ? { maxTokens: Math.min(16384, Math.floor(nCtx / 4)) }
+                    : {}),
+              }
             : {};
         return typeof id === "string" && id.length > 0
             ? [{ id, ...contextHint(id, serverHint) }]
