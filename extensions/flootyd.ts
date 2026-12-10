@@ -5,21 +5,9 @@ const WAITING_MODEL_ID = "__flootyd_waiting__";
 
 type ContextHint = { contextWindow?: number; maxTokens?: number; reasoning?: boolean };
 
-// Known local models whose real context is larger than the provider default.
-// Override or extend with FLOOTYD_CONTEXT_HINTS='{"id":{"contextWindow":N,"maxTokens":M}}'.
-const CONTEXT_HINTS: Record<string, ContextHint> = {
-  "qwen4-35b-a3b-gsq-rco-iq3s-128k": { contextWindow: 131072, maxTokens: 16384, reasoning: true },
-  "qwen4-35b-a3b-gsq-rco-iq3s-256k": { contextWindow: 262144, maxTokens: 16384, reasoning: true },
-  "qwen4-35b-a3b-gsq-rco-iq3s-512k": { contextWindow: 524288, maxTokens: 16384, reasoning: true },
-  "qwen4-35b-a3b-smart": { contextWindow: 131072, maxTokens: 16384, reasoning: true },
-  "lfm2.5-24b-a2b-qad": { contextWindow: 32768, maxTokens: 8192 },
-  "minicpm5-15b-a2b-q8_0-32k": { contextWindow: 32768, maxTokens: 8192 },
-  "minicpm5-15b-a2b-q8_0-draft-32k": { contextWindow: 32768, maxTokens: 8192 },
-  "minicpm5-15b-a2b-q8_0-128k": { contextWindow: 131072, maxTokens: 16384 },
-  "minicpm5-2b-q8_0-32k": { contextWindow: 32768, maxTokens: 8192 },
-  "minicpm5-2b-q8_0-draft-32k": { contextWindow: 32768, maxTokens: 8192 },
-  "minicpm5-2b-q8_0-128k": { contextWindow: 131072, maxTokens: 16384 },
-};
+// Model specs come from the server (/v1/models meta.n_ctx and meta.max_tokens).
+// FLOOTYD_CONTEXT_HINTS remains as a local override for offline/startup cases.
+const CONTEXT_HINTS: Record<string, ContextHint> = {};
 
 function contextHint(id: string, serverHint: ContextHint = {}): ContextHint {
   const bare = id.includes(":") ? id.slice(id.lastIndexOf(":") + 1) : id;
@@ -56,7 +44,7 @@ function positiveInt(raw: string | undefined, fallback: number): number {
 
 type FlootydModel = {
     id: string;
-    meta?: { n_ctx?: number; n_params?: number };
+    meta?: { n_ctx?: number; max_tokens?: number; n_params?: number };
     name?: string;
     contextWindow?: number;
     maxTokens?: number;
@@ -76,18 +64,16 @@ async function fetchModels(signal: AbortSignal): Promise<FlootydModel[]> {
     return body.data.flatMap((entry) => {
         if (typeof entry !== "object" || entry === null) return [];
         const id = (entry as { id?: unknown }).id;
-        const nCtx = (entry as { meta?: { n_ctx?: unknown } }).meta?.n_ctx;
+        const meta = (entry as { meta?: { n_ctx?: unknown; max_tokens?: unknown } }).meta ?? {};
+        const nCtx = meta.n_ctx;
+        const maxTokens = meta.max_tokens;
         const known = contextHint(id);
-        // The server owns the context window. For maxTokens, prefer any known
-        // hint (or env override); otherwise derive a generous cap from context.
-        const serverHint: ContextHint = typeof nCtx === "number" && nCtx > 0
-            ? {
-                contextWindow: nCtx,
-                ...(known.maxTokens === undefined
-                    ? { maxTokens: Math.min(16384, Math.floor(nCtx / 4)) }
-                    : {}),
-              }
-            : {};
+        // Model specs from the server win over built-in fallbacks; env overrides
+        // are applied last by contextHint().
+        const serverHint: ContextHint = {
+            ...(typeof nCtx === "number" && nCtx > 0 ? { contextWindow: nCtx } : {}),
+            ...(typeof maxTokens === "number" && maxTokens > 0 ? { maxTokens } : {}),
+        };
         return typeof id === "string" && id.length > 0
             ? [{ id, ...contextHint(id, serverHint) }]
             : [];

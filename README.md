@@ -138,13 +138,13 @@ Pkg.Registry.add(Pkg.RegistrySpec(url="https://github.com/Flooty-org/FlootyRegis
 
 ## Output token limits
 
-Pi sends `max_tokens` from the provider catalog. The `flootyd.ts` hints set:
+Pi sends `max_tokens` from the provider catalog. Both `contextWindow` and
+`maxTokens` now come from the model spec advertised by the server:
 
-- Qwen4 128k/256k/512k: `maxTokens = 16384`
-- MiniCPM 32k variants: `8192`
-- MiniCPM 128k variants: `16384`
-- Unknown models: `FLOOTYD_MAX_TOKENS` (default `8192`)
+```
+GET /v1/models → meta.n_ctx, meta.max_tokens
+```
 
-The server advertises `meta.n_ctx`; the extension uses it for `contextWindow` but
-no longer overrides a known `maxTokens` with a small default. Override with
-`FLOOTYD_CONTEXT_HINTS='{"id":{"maxTokens":N}}'` or `FLOOTYD_MAX_TOKENS`.
+`max_tokens` is set in each model's `model_defaults` (Artifacts.toml / registry):
+16384 for 128k+ contexts, 8192 for 32k, 4096 otherwise. Local overrides remain
+available via `FLOOTYD_CONTEXT_HINTS` and `FLOOTYD_MAX_TOKENS`.
