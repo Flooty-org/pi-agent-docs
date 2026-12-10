@@ -6,7 +6,7 @@
   },
   "defaultModel": "beam:cloud",
   "defaultProvider": "ollama",
-  "defaultThinkingLevel": "off",
+  "defaultThinkingLevel": "high",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   },
