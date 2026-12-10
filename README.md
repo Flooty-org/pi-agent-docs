@@ -122,7 +122,16 @@ Flooty packages are registered in a LocalRegistry called `FlootyRegistry`:
 file:///home/arhik/git/FlootyRegistry.git     # local bare upstream
 ```
 
-All Flooty package remotes now point at `https://github.com/Flooty/<Package>.git`.
-The GitHub organization/repositories have not been created yet (the available
-tokens were invalid), so this is a local-only registry for now. See
-`FlootyRegistry/README.md` for migration steps once the org exists.
+All Flooty packages are hosted under the GitHub organization `Flooty-org`:
+
+```
+https://github.com/Flooty-org/<Package>.git
+https://github.com/Flooty-org/FlootyRegistry.git
+```
+
+Add the registry on another device with:
+
+```julia
+using Pkg
+Pkg.Registry.add("https://github.com/Flooty-org/FlootyRegistry.git")
+```
