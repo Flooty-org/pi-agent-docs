@@ -44,7 +44,7 @@ function positiveInt(raw: string | undefined, fallback: number): number {
 
 type FlootydModel = {
     id: string;
-    meta?: { n_ctx?: number; max_tokens?: number; n_params?: number };
+    meta?: { n_ctx?: number; max_tokens?: number; reasoning?: boolean; n_params?: number };
     name?: string;
     contextWindow?: number;
     maxTokens?: number;
@@ -64,15 +64,17 @@ async function fetchModels(signal: AbortSignal): Promise<FlootydModel[]> {
     return body.data.flatMap((entry) => {
         if (typeof entry !== "object" || entry === null) return [];
         const id = (entry as { id?: unknown }).id;
-        const meta = (entry as { meta?: { n_ctx?: unknown; max_tokens?: unknown } }).meta ?? {};
+        const meta = (entry as { meta?: { n_ctx?: unknown; max_tokens?: unknown; reasoning?: unknown } }).meta ?? {};
         const nCtx = meta.n_ctx;
         const maxTokens = meta.max_tokens;
         const known = contextHint(id);
         // Model specs from the server win over built-in fallbacks; env overrides
         // are applied last by contextHint().
+        const isReasoning = typeof meta.reasoning === "boolean" ? meta.reasoning : undefined;
         const serverHint: ContextHint = {
             ...(typeof nCtx === "number" && nCtx > 0 ? { contextWindow: nCtx } : {}),
             ...(typeof maxTokens === "number" && maxTokens > 0 ? { maxTokens } : {}),
+            ...(isReasoning === undefined ? {} : { reasoning: isReasoning }),
         };
         return typeof id === "string" && id.length > 0
             ? [{ id, ...contextHint(id, serverHint) }]
@@ -87,6 +89,20 @@ function toModel(model: FlootydModel, contextWindow: number, maxTokens: number) 
         input: ["text"],
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
         reasoning: model.reasoning ?? false,
+        // Map Pi thinking levels onto Hub efforts, including "off" -> "off" so
+        // Pi's default thinking-off actually reaches the model template.
+        ...(model.reasoning
+            ? {
+                thinkingLevelMap: {
+                    off: "off",
+                    minimal: "low",
+                    low: "low",
+                    medium: "high",
+                    high: "high",
+                    xhigh: "xhigh",
+                },
+              }
+            : {}),
         contextWindow: model.contextWindow ?? contextWindow,
         maxTokens: model.maxTokens ?? maxTokens,
     };
