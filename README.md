@@ -112,3 +112,17 @@ curl -s http://127.0.0.1:4434/api/engines
 curl -s http://127.0.0.1:4434/api/client-slots
 cat ~/.flooty/metrics
 ```
+
+## Local Julia package registry
+
+Flooty packages are registered in a LocalRegistry called `FlootyRegistry`:
+
+```
+~/.julia/registries/FlootyRegistry            # working clone
+file:///home/arhik/git/FlootyRegistry.git     # local bare upstream
+```
+
+All Flooty package remotes now point at `https://github.com/Flooty/<Package>.git`.
+The GitHub organization/repositories have not been created yet (the available
+tokens were invalid), so this is a local-only registry for now. See
+`FlootyRegistry/README.md` for migration steps once the org exists.
