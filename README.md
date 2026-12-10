@@ -133,5 +133,5 @@ Add the registry on another device with:
 
 ```julia
 using Pkg
-Pkg.Registry.add("https://github.com/Flooty-org/FlootyRegistry.git")
+Pkg.Registry.add(Pkg.RegistrySpec(url="https://github.com/Flooty-org/FlootyRegistry.git"))
 ```
