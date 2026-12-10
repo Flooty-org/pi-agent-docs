@@ -46,7 +46,8 @@ pi --provider flootyd --model hub:qwen4-35b-a3b-gsq-rco-iq3s-128k
 5. `FLOOTYD_CONTEXT_WINDOW` / `FLOOTYD_MAX_TOKENS` are the fallback defaults.
 
 The server value is the truth: FlootyHub computes the effective window from
-`model.toml` `ctx`, capped by `FLOOTY_HUB_MAX_CTX` or `OLLAMA_CONTEXT_LENGTH`.
+the model's own `ctx` setting (in `model.toml` / registry defaults), capped only
+by the model's native training context. There is no environment ceiling.
 A mismatch here previously caused silent continuation failures after large
 multi-file reads.
 

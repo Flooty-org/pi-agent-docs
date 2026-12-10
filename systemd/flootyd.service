@@ -9,8 +9,6 @@ StartLimitBurst=3
 Type=simple
 WorkingDirectory=/home/arhik/.julia/dev/FlootyDaemon
 Environment=FLOOTY_MEMBERSHIP_SECRET=CHANGE_ME
-Environment=OLLAMA_CONTEXT_LENGTH=131072
-Environment=FLOOTY_HUB_MAX_CTX=131072
 Environment=FLOOTY_MAX_GENERATION_SECONDS=120
 Environment=FLOOTY_IDLE_UNLOAD_SECONDS=1800
 ExecStartPre=/bin/mkdir -p /home/arhik/.flooty/log
