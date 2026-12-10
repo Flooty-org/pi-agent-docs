@@ -55,7 +55,7 @@ multi-file reads.
 
 Configured in `config/models.json` and `config/Artifacts.toml`:
 
-- `qwen4-35b-a3b-gsq-rco-iq3s-128k` — driver, 128k
+- `qwen4-35b-a3b-gsq-rco-iq3s-{128k,256k,512k}` — driver, 128k/256k/512k
 - `minicpm5-15b-a2b-q8_0-{32k,draft-32k,128k}`
 - `minicpm5-2b-q8_0-{32k,draft-32k,128k}`
 - `d1-3b` — decision role
