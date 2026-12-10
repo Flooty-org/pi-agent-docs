@@ -146,5 +146,5 @@ GET /v1/models → meta.n_ctx, meta.max_tokens
 ```
 
 `max_tokens` is set in each model's `model_defaults` (Artifacts.toml / registry):
-16384 for 128k+ contexts, 8192 for 32k, 4096 otherwise. Local overrides remain
+32768 for Qwen4 (128k/256k/512k), 16384 for other 128k models, 8192 for 32k, 4096 otherwise. Local overrides remain
 available via `FLOOTYD_CONTEXT_HINTS` and `FLOOTYD_MAX_TOKENS`.
